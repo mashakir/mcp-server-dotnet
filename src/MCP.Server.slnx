@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/MCP.Server.Application.Tests/MCP.Server.Application.Tests.csproj" Id="0a44ff00-0aed-4fed-afd2-d555f8771e04" />
+    <Project Path="tests/MCP.Server.Web.Tests.Integration/MCP.Server.Web.Tests.Integration.csproj" />
+  </Folder>
+  <Project Path="MCP.Server.Application/MCP.Server.Application.csproj" />
+  <Project Path="MCP.Server.Data/MCP.Server.Data.csproj" Id="b7ee5b92-ad66-429d-abe7-76063d2cabd7" />
+  <Project Path="MCP.Server.Domain/MCP.Server.Domain.csproj" />
+  <Project Path="MCP.Server.Web/MCP.Server.Web.csproj" />
+</Solution>

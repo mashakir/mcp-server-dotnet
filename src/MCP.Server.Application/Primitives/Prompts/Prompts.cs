@@ -1,0 +1,24 @@
+﻿using MCP.Server.Application.Contants;
+using MCP.Server.Application.Enums;
+using MCP.Server.Application.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using ModelContextProtocol.Server;
+using System.ComponentModel;
+
+namespace MCP.Server.Application.Primitives.Prompts;
+
+[McpServerPromptType]
+public class Prompts(IPromptRetrieverService promptRetrieverService)
+{
+    [McpServerPrompt(Name = "get_system_prompt", Title = "Gets system instruction prompt"), Description("Gets a system instruction prompt.")]
+    [Authorize(Policy = Policy.PromptAccess)]
+    public string GetSystemPrompt(SystemPromptType promptType)
+    {
+        var prompt = promptRetrieverService.GetSystemPrompt(promptType);
+
+        if (string.IsNullOrWhiteSpace(prompt))
+            throw new InvalidOperationException("System instruction prompt is missing or empty.");
+
+        return prompt;
+    }
+}
